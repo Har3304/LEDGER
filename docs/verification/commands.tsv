@@ -1,0 +1,14 @@
+step	timestamp_utc	cwd	command	exit_code	log
+ruff	2026-12-22T12:11:12Z	backend	python3 -m ruff check ledger tests alembic	0	docs/verification/ruff.log
+mypy	2026-12-22T12:11:13Z	backend	python3 -m mypy ledger	1	docs/verification/mypy.log
+tsc	2026-12-22T12:11:13Z	frontend	npx tsc --noEmit	0	docs/verification/tsc.log
+vitest	2026-12-22T12:11:17Z	frontend	npx vitest run --reporter=default --reporter=junit --outputFile.junit=/home/claude/LEDGER/docs/verification/vitest.junit.xml	0	docs/verification/vitest.log
+vite_build	2026-12-22T12:11:18Z	frontend	npm run build	0	docs/verification/vite_build.log
+pytest	2026-12-22T12:11:22Z	backend	python3 -m pytest -m not browser -q -rA --junitxml=/home/claude/LEDGER/docs/verification/pytest.junit.xml	0	docs/verification/pytest.log
+pytest_failure_paths_x3	2026-12-22T12:11:52Z	backend	bash -c for i in 1 2 3; do python3 -m pytest -q -k "unauthorised or role_permissions or stale or idempotency or provider_failure or provider_timeout or interrupted or forbidden_tool or adversarial" -p no:cacheprovider || exit 1; done	0	docs/verification/pytest_failure_paths_x3.log
+pytest_browser	2026-12-22T12:12:43Z	backend	python3 -m pytest -m browser -q -rA --junitxml=/home/claude/LEDGER/docs/verification/pytest-browser.junit.xml	0	docs/verification/pytest_browser.log
+benchmark	2026-12-22T12:13:28Z	backend	python3 -m ledger.bench --seeds 101 102 103 104 105 --payments 200 --out ../docs/benchmarks	0	docs/verification/benchmark.log
+openapi	2026-12-22T12:13:29Z	backend	python3 -c import json; from ledger.main import app; from pathlib import Path; s=app.openapi(); Path('../docs/openapi.json').write_text(json.dumps(s, indent=1)); print(len(s['paths']), 'paths')	0	docs/verification/openapi.log
+sample_trace	2026-12-22T12:13:29Z	backend	python3 ../scripts/sample_trace.py	0	docs/verification/sample_trace.log
+clean_install	2026-12-22T12:13:30Z	/home/claude/LEDGER	bash /home/claude/LEDGER/scripts/clean_install.sh /home/claude/LEDGER /tmp/ledger-clean-2QfvGT	0	docs/verification/clean_install.log
+clean_clone_tests	2026-12-22T12:13:53Z	/tmp/ledger-clean-2QfvGT/LEDGER/backend	bash -c .venv/bin/python -m pip install -q pytest pytest-timeout && .venv/bin/python -m pytest -m 'not browser' -q	0	docs/verification/clean_clone_tests.log

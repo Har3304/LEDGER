@@ -1,0 +1,3 @@
+baseline_exact_reference   n=1033 false_auto=0/522 unexplained=0.5021 recall=522/846 dup_recall=93/128 touches=511 by_evidence={'identifier': {'auto': 522, 'false': 0}, 'amount_only': {'auto': 0, 'false': 0}}
+ledger_policy_a            n=1033 false_auto=39/698 unexplained=0.2511 recall=659/846 dup_recall=93/128 touches=335 by_evidence={'identifier': {'auto': 522, 'false': 0}, 'amount_only': {'auto': 176, 'false': 39}}
+ledger_policy_b            n=1033 false_auto=42/828 unexplained=0.1585 recall=786/846 dup_recall=93/128 touches=336 by_evidence={'identifier': {'auto': 650, 'false': 0}, 'amount_only': {'auto': 178, 'false': 42}}

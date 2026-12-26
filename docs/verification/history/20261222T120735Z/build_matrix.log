@@ -1,0 +1,3 @@
+coverage: {"N": 115, "implemented_I": 96, "partial": 19, "missing": 0, "verified_V": 82, "verification_pass": 90, "failed": 15, "blocked": 2, "not_run": 8, "implementation_coverage": "96/115 = 83.47826086956522%", "verified_coverage": "82/115 = 71.30434782608695%"}
+report verdict: **Prototype.**
+suites: {"backend (pytest, not browser)": {"collected": 84, "passed": 84, "failed": 0, "errors": 0, "skipped": 0, "present": true}, "browser (pytest + Chrome)": {"collected": 14, "passed": 13, "failed": 1, "errors": 0, "skipped": 0, "present": true}, "frontend tokens (vitest)": {"collected": 37, "passed": 37, "failed": 0, "errors": 0, "skipped": 0, "present": true}}

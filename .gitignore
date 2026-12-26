@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+frontend/dist/
+data/
+backend/data/
+.env
+*.db
+*.db-wal
+*.db-shm
+*.egg-info/
+.venv/
+sample-data/
+*.zip

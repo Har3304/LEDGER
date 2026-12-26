@@ -1,0 +1,33 @@
+provider credentials in environment: 0
+  /tmp/pip-build-env-r91sn89x/overlay/lib/python3.13/site-packages/setuptools/command/editable_wheel.py:354: BuildBackendWarning: Editable installation.
+  !!
+  
+          ********************************************************************************
+          Please be careful with folders in your working directory with the same
+          name as your package as they may take precedence during imports.
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+
+added 98 packages in 2s
+
+> ledger-frontend@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 39 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.91 kB │ gzip:  0.55 kB
+dist/assets/index-BWExpr6B.css   20.37 kB │ gzip:  4.93 kB
+dist/assets/index-DCUkrvBk.js   229.69 kB │ gzip: 72.34 kB
+✓ built in 1.17s
+Setup complete. Start with: ./scripts/demo.sh
+{"ok":true}
+index.html 200
+rehearsal: {'payments_minor': 100000, 'allocated_minor': 100000, 'unallocated_minor': 0, 'quarantined_count': 1, 'pending_receipt_minor': 4000}
+posted: posted c2da30abef04 | replay: posted c2da30abef04
+provider: {'provider': 'none', 'configured': False, 'key_present': False}
+SMOKE OK

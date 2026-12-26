@@ -1,0 +1,17 @@
+# docker compose up --build   ->  http://localhost:8000
+# Default profile: one container, SQLite in a named volume, fully offline.
+# Optional PostgreSQL:  docker compose --profile postgres up --build   (untested in this repository; see COMPLETION_REPORT.md)
+services:
+  ledger:
+    build: .
+    ports: ["8000:8000"]
+    env_file: [{ path: .env, required: false }]
+    volumes: ["ledger-data:/data"]
+  db:
+    profiles: ["postgres"]
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: ledger, POSTGRES_PASSWORD: ledger-local-only, POSTGRES_DB: ledger }
+    volumes: ["ledger-pg:/var/lib/postgresql/data"]
+volumes:
+  ledger-data:
+  ledger-pg:

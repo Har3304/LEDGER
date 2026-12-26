@@ -1,0 +1,981 @@
+{
+ "kind": "synthetic",
+ "generated_at": "2026-12-22T12:13:28Z",
+ "engine_version": "1.0",
+ "python": "3.13.18",
+ "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
+ "seeds": [
+  101,
+  102,
+  103,
+  104,
+  105
+ ],
+ "payments_per_seed": 200,
+ "generator_mix": {
+  "exact_ref": 0.38,
+  "multi_ref": 0.1,
+  "no_ref_one_to_many": 0.14,
+  "near_amount": 0.08,
+  "early_payment": 0.05,
+  "ambiguous_twins": 0.05,
+  "no_invoice": 0.07,
+  "disputed_amount": 0.05,
+  "coincidence": 0.04,
+  "double_payment": 0.04
+ },
+ "configuration": {
+  "baseline_exact_reference": {
+   "key": "x",
+   "label": "Exact reference and amount only",
+   "amount_abs_minor": 0,
+   "amount_bp": 0,
+   "date_window_days": 0,
+   "max_group": 6,
+   "max_bank_group": 3,
+   "max_candidates": 16,
+   "exact_only": true,
+   "allow_partial_payment": false
+  },
+  "ledger_policy_a": {
+   "key": "a",
+   "label": "Policy A exact amounts",
+   "amount_abs_minor": 0,
+   "amount_bp": 0,
+   "date_window_days": 0,
+   "max_group": 6,
+   "max_bank_group": 3,
+   "max_candidates": 16,
+   "exact_only": false,
+   "allow_partial_payment": false
+  },
+  "ledger_policy_b": {
+   "key": "b",
+   "label": "Policy B +/-5.00 and 3 days",
+   "amount_abs_minor": 500,
+   "amount_bp": 0,
+   "date_window_days": 3,
+   "max_group": 6,
+   "max_bank_group": 3,
+   "max_candidates": 16,
+   "exact_only": false,
+   "allow_partial_payment": false
+  }
+ },
+ "raw": [
+  {
+   "seed": 101,
+   "method": "baseline_exact_reference",
+   "bank_lines": 201,
+   "auto_matched": 98,
+   "correct_auto_matches": 98,
+   "false_auto_matches": 0,
+   "false_by_kind": {},
+   "by_evidence": {
+    "identifier": {
+     "auto": 98,
+     "false": 0
+    }
+   },
+   "false_auto_match_rate": {
+    "numerator": 0,
+    "denominator": 98,
+    "value": 0.0,
+    "unit": "share of auto-matched bank lines"
+   },
+   "amount_left_unexplained": {
+    "numerator": 61866008,
+    "denominator": 116291057,
+    "value": 0.531993,
+    "unit": "INR minor units; share of payment value"
+   },
+   "match_recall": {
+    "numerator": 98,
+    "denominator": 167,
+    "unit": "correct auto-matches over bank lines that have a true match"
+   },
+   "duplicate_recall": {
+    "numerator": 20,
+    "denominator": 26,
+    "value": 0.769231,
+    "unit": "injected duplicate invoices quarantined",
+    "false_quarantines": 0,
+    "note": "quarantine happens at ingestion and is identical for every method"
+   },
+   "reviewer_effort": {
+    "unmatched_bank_lines": 103,
+    "tolerance_accepted_to_review": 0,
+    "total_touches": 103,
+    "unit": "items a reviewer must open"
+   },
+   "quarantined_absorbing_payment": 0,
+   "engine_ms": 7.7
+  },
+  {
+   "seed": 101,
+   "method": "ledger_policy_a",
+   "bank_lines": 201,
+   "auto_matched": 143,
+   "correct_auto_matches": 131,
+   "false_auto_matches": 12,
+   "false_by_kind": {
+    "coincidence": 12
+   },
+   "by_evidence": {
+    "identifier": {
+     "auto": 98,
+     "false": 0
+    },
+    "amount_only": {
+     "auto": 45,
+     "false": 12
+    }
+   },
+   "false_auto_match_rate": {
+    "numerator": 12,
+    "denominator": 143,
+    "value": 0.083916,
+    "unit": "share of auto-matched bank lines"
+   },
+   "amount_left_unexplained": {
+    "numerator": 25531878,
+    "denominator": 116291057,
+    "value": 0.219552,
+    "unit": "INR minor units; share of payment value"
+   },
+   "match_recall": {
+    "numerator": 131,
+    "denominator": 167,
+    "unit": "correct auto-matches over bank lines that have a true match"
+   },
+   "duplicate_recall": {
+    "numerator": 20,
+    "denominator": 26,
+    "value": 0.769231,
+    "unit": "injected duplicate invoices quarantined",
+    "false_quarantines": 0,
+    "note": "quarantine happens at ingestion and is identical for every method"
+   },
+   "reviewer_effort": {
+    "unmatched_bank_lines": 58,
+    "tolerance_accepted_to_review": 0,
+    "total_touches": 58,
+    "unit": "items a reviewer must open"
+   },
+   "quarantined_absorbing_payment": 0,
+   "engine_ms": 16.3
+  },
+  {
+   "seed": 101,
+   "method": "ledger_policy_b",
+   "bank_lines": 201,
+   "auto_matched": 164,
+   "correct_auto_matches": 152,
+   "false_auto_matches": 12,
+   "false_by_kind": {
+    "coincidence": 12
+   },
+   "by_evidence": {
+    "identifier": {
+     "auto": 120,
+     "false": 0
+    },
+    "amount_only": {
+     "auto": 44,
+     "false": 12
+    }
+   },
+   "false_auto_match_rate": {
+    "numerator": 12,
+    "denominator": 164,
+    "value": 0.073171,
+    "unit": "share of auto-matched bank lines"
+   },
+   "amount_left_unexplained": {
+    "numerator": 17119371,
+    "denominator": 116291057,
+    "value": 0.147211,
+    "unit": "INR minor units; share of payment value"
+   },
+   "match_recall": {
+    "numerator": 152,
+    "denominator": 167,
+    "unit": "correct auto-matches over bank lines that have a true match"
+   },
+   "duplicate_recall": {
+    "numerator": 20,
+    "denominator": 26,
+    "value": 0.769231,
+    "unit": "injected duplicate invoices quarantined",
+    "false_quarantines": 0,
+    "note": "quarantine happens at ingestion and is identical for every method"
+   },
+   "reviewer_effort": {
+    "unmatched_bank_lines": 37,
+    "tolerance_accepted_to_review": 22,
+    "total_touches": 59,
+    "unit": "items a reviewer must open"
+   },
+   "quarantined_absorbing_payment": 0,
+   "engine_ms": 13.9
+  },
+  {
+   "seed": 102,
+   "method": "baseline_exact_reference",
+   "bank_lines": 204,
+   "auto_matched": 95,
+   "correct_auto_matches": 95,
+   "false_auto_matches": 0,
+   "false_by_kind": {},
+   "by_evidence": {
+    "identifier": {
+     "auto": 95,
+     "false": 0
+    }
+   },
+   "false_auto_match_rate": {
+    "numerator": 0,
+    "denominator": 95,
+    "value": 0.0,
+    "unit": "share of auto-matched bank lines"
+   },
+   "amount_left_unexplained": {
+    "numerator": 64098254,
+    "denominator": 124506829,
+    "value": 0.514817,
+    "unit": "INR minor units; share of payment value"
+   },
+   "match_recall": {
+    "numerator": 95,
+    "denominator": 162,
+    "unit": "correct auto-matches over bank lines that have a true match"
+   },
+   "duplicate_recall": {
+    "numerator": 18,
+    "denominator": 25,
+    "value": 0.72,
+    "unit": "injected duplicate invoices quarantined",
+    "false_quarantines": 0,
+    "note": "quarantine happens at ingestion and is identical for every method"
+   },
+   "reviewer_effort": {
+    "unmatched_bank_lines": 109,
+    "tolerance_accepted_to_review": 0,
+    "total_touches": 109,
+    "unit": "items a reviewer must open"
+   },
+   "quarantined_absorbing_payment": 0,
+   "engine_ms": 4.3
+  },
+  {
+   "seed": 102,
+   "method": "ledger_policy_a",
+   "bank_lines": 204,
+   "auto_matched": 129,
+   "correct_auto_matches": 120,
+   "false_auto_matches": 9,
+   "false_by_kind": {
+    "coincidence": 8,
+    "double_payment": 1
+   },
+   "by_evidence": {
+    "identifier": {
+     "auto": 95,
+     "false": 0
+    },
+    "amount_only": {
+     "auto": 34,
+     "false": 9
+    }
+   },
+   "false_auto_match_rate": {
+    "numerator": 9,
+    "denominator": 129,
+    "value": 0.069767,
+    "unit": "share of auto-matched bank lines"
+   },
+   "amount_left_unexplained": {
+    "numerator": 37489891,
+    "denominator": 124506829,
+    "value": 0.301107,
+    "unit": "INR minor units; share of payment value"
+   },
+   "match_recall": {
+    "numerator": 120,
+    "denominator": 162,
+    "unit": "correct auto-matches over bank lines that have a true match"
+   },
+   "duplicate_recall": {
+    "numerator": 18,
+    "denominator": 25,
+    "value": 0.72,
+    "unit": "injected duplicate invoices quarantined",
+    "false_quarantines": 0,
+    "note": "quarantine happens at ingestion and is identical for every method"
+   },
+   "reviewer_effort": {
+    "unmatched_bank_lines": 75,
+    "tolerance_accepted_to_review": 0,
+    "total_touches": 75,
+    "unit": "items a reviewer must open"
+   },
+   "quarantined_absorbing_payment": 0,
+   "engine_ms": 16.1
+  },
+  {
+   "seed": 102,
+   "method": "ledger_policy_b",
+   "bank_lines": 204,
+   "auto_matched": 159,
+   "correct_auto_matches": 150,
+   "false_auto_matches": 9,
+   "false_by_kind": {
+    "coincidence": 8,
+    "double_payment": 1
+   },
+   "by_evidence": {
+    "identifier": {
+     "auto": 125,
+     "false": 0
+    },
+    "amount_only": {
+     "auto": 34,
+     "false": 9
+    }
+   },
+   "false_auto_match_rate": {
+    "numerator": 9,
+    "denominator": 159,
+    "value": 0.056604,
+    "unit": "share of auto-matched bank lines"
+   },
+   "amount_left_unexplained": {
+    "numerator": 23149532,
+    "denominator": 124506829,
+    "value": 0.18593,
+    "unit": "INR minor units; share of payment value"
+   },
+   "match_recall": {
+    "numerator": 150,
+    "denominator": 162,
+    "unit": "correct auto-matches over bank lines that have a true match"
+   },
+   "duplicate_recall": {
+    "numerator": 18,
+    "denominator": 25,
+    "value": 0.72,
+    "unit": "injected duplicate invoices quarantined",
+    "false_quarantines": 0,
+    "note": "quarantine happens at ingestion and is identical for every method"
+   },
+   "reviewer_effort": {
+    "unmatched_bank_lines": 45,
+    "tolerance_accepted_to_review": 30,
+    "total_touches": 75,
+    "unit": "items a reviewer must open"
+   },
+   "quarantined_absorbing_payment": 0,
+   "engine_ms": 8.8
+  },
+  {
+   "seed": 103,
+   "method": "baseline_exact_reference",
+   "bank_lines": 209,
+   "auto_matched": 100,
+   "correct_auto_matches": 100,
+   "false_auto_matches": 0,
+   "false_by_kind": {},
+   "by_evidence": {
+    "identifier": {
+     "auto": 100,
+     "false": 0
+    }
+   },
+   "false_auto_match_rate": {
+    "numerator": 0,
+    "denominator": 100,
+    "value": 0.0,
+    "unit": "share of auto-matched bank lines"
+   },
+   "amount_left_unexplained": {
+    "numerator": 69031108,
+    "denominator": 127281503,
+    "value": 0.54235,
+    "unit": "INR minor units; share of payment value"
+   },
+   "match_recall": {
+    "numerator": 100,
+    "denominator": 172,
+    "unit": "correct auto-matches over bank lines that have a true match"
+   },
+   "duplicate_recall": {
+    "numerator": 16,
+    "denominator": 26,
+    "value": 0.615385,
+    "unit": "injected duplicate invoices quarantined",
+    "false_quarantines": 0,
+    "note": "quarantine happens at ingestion and is identical for every method"
+   },
+   "reviewer_effort": {
+    "unmatched_bank_lines": 109,
+    "tolerance_accepted_to_review": 0,
+    "total_touches": 109,
+    "unit": "items a reviewer must open"
+   },
+   "quarantined_absorbing_payment": 0,
+   "engine_ms": 4.5
+  },
+  {
+   "seed": 103,
+   "method": "ledger_policy_a",
+   "bank_lines": 209,
+   "auto_matched": 134,
+   "correct_auto_matches": 128,
+   "false_auto_matches": 6,
+   "false_by_kind": {
+    "coincidence": 6
+   },
+   "by_evidence": {
+    "identifier": {
+     "auto": 100,
+     "false": 0
+    },
+    "amount_only": {
+     "auto": 34,
+     "false": 6
+    }
+   },
+   "false_auto_match_rate": {
+    "numerator": 6,
+    "denominator": 134,
+    "value": 0.044776,
+    "unit": "share of auto-matched bank lines"
+   },
+   "amount_left_unexplained": {
+    "numerator": 33721969,
+    "denominator": 127281503,
+    "value": 0.26494,
+    "unit": "INR minor units; share of payment value"
+   },
+   "match_recall": {
+    "numerator": 128,
+    "denominator": 172,
+    "unit": "correct auto-matches over bank lines that have a true match"
+   },
+   "duplicate_recall": {
+    "numerator": 16,
+    "denominator": 26,
+    "value": 0.615385,
+    "unit": "injected duplicate invoices quarantined",
+    "false_quarantines": 0,
+    "note": "quarantine happens at ingestion and is identical for every method"
+   },
+   "reviewer_effort": {
+    "unmatched_bank_lines": 75,
+    "tolerance_accepted_to_review": 0,
+    "total_touches": 75,
+    "unit": "items a reviewer must open"
+   },
+   "quarantined_absorbing_payment": 0,
+   "engine_ms": 18.8
+  },
+  {
+   "seed": 103,
+   "method": "ledger_policy_b",
+   "bank_lines": 209,
+   "auto_matched": 165,
+   "correct_auto_matches": 159,
+   "false_auto_matches": 6,
+   "false_by_kind": {
+    "coincidence": 6
+   },
+   "by_evidence": {
+    "identifier": {
+     "auto": 131,
+     "false": 0
+    },
+    "amount_only": {
+     "auto": 34,
+     "false": 6
+    }
+   },
+   "false_auto_match_rate": {
+    "numerator": 6,
+    "denominator": 165,
+    "value": 0.036364,
+    "unit": "share of auto-matched bank lines"
+   },
+   "amount_left_unexplained": {
+    "numerator": 18556064,
+    "denominator": 127281503,
+    "value": 0.145788,
+    "unit": "INR minor units; share of payment value"
+   },
+   "match_recall": {
+    "numerator": 159,
+    "denominator": 172,
+    "unit": "correct auto-matches over bank lines that have a true match"
+   },
+   "duplicate_recall": {
+    "numerator": 16,
+    "denominator": 26,
+    "value": 0.615385,
+    "unit": "injected duplicate invoices quarantined",
+    "false_quarantines": 0,
+    "note": "quarantine happens at ingestion and is identical for every method"
+   },
+   "reviewer_effort": {
+    "unmatched_bank_lines": 44,
+    "tolerance_accepted_to_review": 31,
+    "total_touches": 75,
+    "unit": "items a reviewer must open"
+   },
+   "quarantined_absorbing_payment": 0,
+   "engine_ms": 11.2
+  },
+  {
+   "seed": 104,
+   "method": "baseline_exact_reference",
+   "bank_lines": 210,
+   "auto_matched": 114,
+   "correct_auto_matches": 114,
+   "false_auto_matches": 0,
+   "false_by_kind": {},
+   "by_evidence": {
+    "identifier": {
+     "auto": 114,
+     "false": 0
+    }
+   },
+   "false_auto_match_rate": {
+    "numerator": 0,
+    "denominator": 114,
+    "value": 0.0,
+    "unit": "share of auto-matched bank lines"
+   },
+   "amount_left_unexplained": {
+    "numerator": 54697760,
+    "denominator": 124827029,
+    "value": 0.438188,
+    "unit": "INR minor units; share of payment value"
+   },
+   "match_recall": {
+    "numerator": 114,
+    "denominator": 175,
+    "unit": "correct auto-matches over bank lines that have a true match"
+   },
+   "duplicate_recall": {
+    "numerator": 18,
+    "denominator": 26,
+    "value": 0.692308,
+    "unit": "injected duplicate invoices quarantined",
+    "false_quarantines": 0,
+    "note": "quarantine happens at ingestion and is identical for every method"
+   },
+   "reviewer_effort": {
+    "unmatched_bank_lines": 96,
+    "tolerance_accepted_to_review": 0,
+    "total_touches": 96,
+    "unit": "items a reviewer must open"
+   },
+   "quarantined_absorbing_payment": 0,
+   "engine_ms": 4.6
+  },
+  {
+   "seed": 104,
+   "method": "ledger_policy_a",
+   "bank_lines": 210,
+   "auto_matched": 144,
+   "correct_auto_matches": 141,
+   "false_auto_matches": 3,
+   "false_by_kind": {
+    "coincidence": 3
+   },
+   "by_evidence": {
+    "identifier": {
+     "auto": 114,
+     "false": 0
+    },
+    "amount_only": {
+     "auto": 30,
+     "false": 3
+    }
+   },
+   "false_auto_match_rate": {
+    "numerator": 3,
+    "denominator": 144,
+    "value": 0.020833,
+    "unit": "share of auto-matched bank lines"
+   },
+   "amount_left_unexplained": {
+    "numerator": 28180148,
+    "denominator": 124827029,
+    "value": 0.225754,
+    "unit": "INR minor units; share of payment value"
+   },
+   "match_recall": {
+    "numerator": 141,
+    "denominator": 175,
+    "unit": "correct auto-matches over bank lines that have a true match"
+   },
+   "duplicate_recall": {
+    "numerator": 18,
+    "denominator": 26,
+    "value": 0.692308,
+    "unit": "injected duplicate invoices quarantined",
+    "false_quarantines": 0,
+    "note": "quarantine happens at ingestion and is identical for every method"
+   },
+   "reviewer_effort": {
+    "unmatched_bank_lines": 66,
+    "tolerance_accepted_to_review": 0,
+    "total_touches": 66,
+    "unit": "items a reviewer must open"
+   },
+   "quarantined_absorbing_payment": 0,
+   "engine_ms": 37.4
+  },
+  {
+   "seed": 104,
+   "method": "ledger_policy_b",
+   "bank_lines": 210,
+   "auto_matched": 170,
+   "correct_auto_matches": 164,
+   "false_auto_matches": 6,
+   "false_by_kind": {
+    "coincidence": 3,
+    "no_invoice": 2,
+    "disputed_amount": 1
+   },
+   "by_evidence": {
+    "identifier": {
+     "auto": 137,
+     "false": 0
+    },
+    "amount_only": {
+     "auto": 33,
+     "false": 6
+    }
+   },
+   "false_auto_match_rate": {
+    "numerator": 6,
+    "denominator": 170,
+    "value": 0.035294,
+    "unit": "share of auto-matched bank lines"
+   },
+   "amount_left_unexplained": {
+    "numerator": 18805372,
+    "denominator": 124827029,
+    "value": 0.150651,
+    "unit": "INR minor units; share of payment value"
+   },
+   "match_recall": {
+    "numerator": 164,
+    "denominator": 175,
+    "unit": "correct auto-matches over bank lines that have a true match"
+   },
+   "duplicate_recall": {
+    "numerator": 18,
+    "denominator": 26,
+    "value": 0.692308,
+    "unit": "injected duplicate invoices quarantined",
+    "false_quarantines": 0,
+    "note": "quarantine happens at ingestion and is identical for every method"
+   },
+   "reviewer_effort": {
+    "unmatched_bank_lines": 40,
+    "tolerance_accepted_to_review": 26,
+    "total_touches": 66,
+    "unit": "items a reviewer must open"
+   },
+   "quarantined_absorbing_payment": 0,
+   "engine_ms": 22.1
+  },
+  {
+   "seed": 105,
+   "method": "baseline_exact_reference",
+   "bank_lines": 209,
+   "auto_matched": 115,
+   "correct_auto_matches": 115,
+   "false_auto_matches": 0,
+   "false_by_kind": {},
+   "by_evidence": {
+    "identifier": {
+     "auto": 115,
+     "false": 0
+    }
+   },
+   "false_auto_match_rate": {
+    "numerator": 0,
+    "denominator": 115,
+    "value": 0.0,
+    "unit": "share of auto-matched bank lines"
+   },
+   "amount_left_unexplained": {
+    "numerator": 61802643,
+    "denominator": 127473294,
+    "value": 0.484828,
+    "unit": "INR minor units; share of payment value"
+   },
+   "match_recall": {
+    "numerator": 115,
+    "denominator": 170,
+    "unit": "correct auto-matches over bank lines that have a true match"
+   },
+   "duplicate_recall": {
+    "numerator": 21,
+    "denominator": 25,
+    "value": 0.84,
+    "unit": "injected duplicate invoices quarantined",
+    "false_quarantines": 0,
+    "note": "quarantine happens at ingestion and is identical for every method"
+   },
+   "reviewer_effort": {
+    "unmatched_bank_lines": 94,
+    "tolerance_accepted_to_review": 0,
+    "total_touches": 94,
+    "unit": "items a reviewer must open"
+   },
+   "quarantined_absorbing_payment": 0,
+   "engine_ms": 4.2
+  },
+  {
+   "seed": 105,
+   "method": "ledger_policy_a",
+   "bank_lines": 209,
+   "auto_matched": 148,
+   "correct_auto_matches": 139,
+   "false_auto_matches": 9,
+   "false_by_kind": {
+    "coincidence": 9
+   },
+   "by_evidence": {
+    "identifier": {
+     "auto": 115,
+     "false": 0
+    },
+    "amount_only": {
+     "auto": 33,
+     "false": 9
+    }
+   },
+   "false_auto_match_rate": {
+    "numerator": 9,
+    "denominator": 148,
+    "value": 0.060811,
+    "unit": "share of auto-matched bank lines"
+   },
+   "amount_left_unexplained": {
+    "numerator": 30868352,
+    "denominator": 127473294,
+    "value": 0.242155,
+    "unit": "INR minor units; share of payment value"
+   },
+   "match_recall": {
+    "numerator": 139,
+    "denominator": 170,
+    "unit": "correct auto-matches over bank lines that have a true match"
+   },
+   "duplicate_recall": {
+    "numerator": 21,
+    "denominator": 25,
+    "value": 0.84,
+    "unit": "injected duplicate invoices quarantined",
+    "false_quarantines": 0,
+    "note": "quarantine happens at ingestion and is identical for every method"
+   },
+   "reviewer_effort": {
+    "unmatched_bank_lines": 61,
+    "tolerance_accepted_to_review": 0,
+    "total_touches": 61,
+    "unit": "items a reviewer must open"
+   },
+   "quarantined_absorbing_payment": 0,
+   "engine_ms": 31.4
+  },
+  {
+   "seed": 105,
+   "method": "ledger_policy_b",
+   "bank_lines": 209,
+   "auto_matched": 170,
+   "correct_auto_matches": 161,
+   "false_auto_matches": 9,
+   "false_by_kind": {
+    "coincidence": 9
+   },
+   "by_evidence": {
+    "identifier": {
+     "auto": 137,
+     "false": 0
+    },
+    "amount_only": {
+     "auto": 33,
+     "false": 9
+    }
+   },
+   "false_auto_match_rate": {
+    "numerator": 9,
+    "denominator": 170,
+    "value": 0.052941,
+    "unit": "share of auto-matched bank lines"
+   },
+   "amount_left_unexplained": {
+    "numerator": 20675810,
+    "denominator": 127473294,
+    "value": 0.162197,
+    "unit": "INR minor units; share of payment value"
+   },
+   "match_recall": {
+    "numerator": 161,
+    "denominator": 170,
+    "unit": "correct auto-matches over bank lines that have a true match"
+   },
+   "duplicate_recall": {
+    "numerator": 21,
+    "denominator": 25,
+    "value": 0.84,
+    "unit": "injected duplicate invoices quarantined",
+    "false_quarantines": 0,
+    "note": "quarantine happens at ingestion and is identical for every method"
+   },
+   "reviewer_effort": {
+    "unmatched_bank_lines": 39,
+    "tolerance_accepted_to_review": 22,
+    "total_touches": 61,
+    "unit": "items a reviewer must open"
+   },
+   "quarantined_absorbing_payment": 0,
+   "engine_ms": 30.7
+  }
+ ],
+ "totals": {
+  "baseline_exact_reference": {
+   "sample_size_bank_lines": 1033,
+   "false_auto_match_rate": {
+    "numerator": 0,
+    "denominator": 522,
+    "value": 0.0
+   },
+   "amount_left_unexplained": {
+    "numerator_minor": 311495773,
+    "denominator_minor": 620379712,
+    "value": 0.502105
+   },
+   "match_recall": {
+    "numerator": 522,
+    "denominator": 846
+   },
+   "duplicate_recall": {
+    "numerator": 93,
+    "denominator": 128,
+    "value": 0.726562,
+    "false_quarantines": 0
+   },
+   "reviewer_effort": {
+    "unmatched_bank_lines": 511,
+    "tolerance_accepted_to_review": 0,
+    "total_touches": 511
+   },
+   "quarantined_absorbing_payment": 0,
+   "by_evidence": {
+    "identifier": {
+     "auto": 522,
+     "false": 0
+    },
+    "amount_only": {
+     "auto": 0,
+     "false": 0
+    }
+   },
+   "false_by_kind": {}
+  },
+  "ledger_policy_a": {
+   "sample_size_bank_lines": 1033,
+   "false_auto_match_rate": {
+    "numerator": 39,
+    "denominator": 698,
+    "value": 0.055874
+   },
+   "amount_left_unexplained": {
+    "numerator_minor": 155792238,
+    "denominator_minor": 620379712,
+    "value": 0.251124
+   },
+   "match_recall": {
+    "numerator": 659,
+    "denominator": 846
+   },
+   "duplicate_recall": {
+    "numerator": 93,
+    "denominator": 128,
+    "value": 0.726562,
+    "false_quarantines": 0
+   },
+   "reviewer_effort": {
+    "unmatched_bank_lines": 335,
+    "tolerance_accepted_to_review": 0,
+    "total_touches": 335
+   },
+   "quarantined_absorbing_payment": 0,
+   "by_evidence": {
+    "identifier": {
+     "auto": 522,
+     "false": 0
+    },
+    "amount_only": {
+     "auto": 176,
+     "false": 39
+    }
+   },
+   "false_by_kind": {
+    "coincidence": 38,
+    "double_payment": 1
+   }
+  },
+  "ledger_policy_b": {
+   "sample_size_bank_lines": 1033,
+   "false_auto_match_rate": {
+    "numerator": 42,
+    "denominator": 828,
+    "value": 0.050725
+   },
+   "amount_left_unexplained": {
+    "numerator_minor": 98306149,
+    "denominator_minor": 620379712,
+    "value": 0.158461
+   },
+   "match_recall": {
+    "numerator": 786,
+    "denominator": 846
+   },
+   "duplicate_recall": {
+    "numerator": 93,
+    "denominator": 128,
+    "value": 0.726562,
+    "false_quarantines": 0
+   },
+   "reviewer_effort": {
+    "unmatched_bank_lines": 205,
+    "tolerance_accepted_to_review": 131,
+    "total_touches": 336
+   },
+   "quarantined_absorbing_payment": 0,
+   "by_evidence": {
+    "identifier": {
+     "auto": 650,
+     "false": 0
+    },
+    "amount_only": {
+     "auto": 178,
+     "false": 42
+    }
+   },
+   "false_by_kind": {
+    "coincidence": 38,
+    "disputed_amount": 1,
+    "double_payment": 1,
+    "no_invoice": 2
+   }
+  }
+ }
+}

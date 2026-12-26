@@ -1,0 +1,11 @@
+
+ RUN  v2.1.9 /home/claude/LEDGER/frontend
+
+ ✓ src/theme.test.ts (37 tests) 59ms
+
+ Test Files  1 passed (1)
+      Tests  37 passed (37)
+   Start at  17:34:17
+   Duration  385ms (transform 98ms, setup 0ms, collect 80ms, tests 59ms, environment 0ms, prepare 68ms)
+
+JUNIT report written to /home/claude/LEDGER/docs/verification/vitest.junit.xml

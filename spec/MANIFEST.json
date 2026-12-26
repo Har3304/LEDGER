@@ -1,0 +1,36 @@
+{
+  "project": "LEDGER",
+  "title": "Financial reconciliation",
+  "original_master_sha256": "5d6086c3ee514f52e5097499867acb61839ebdb51d20f7ab2fefe9587299a825",
+  "missing_image_files": [],
+  "files": {
+    "LEDGER_MASTER_PROMPT.md": {
+      "sha256": "eaac16423e725c662d6ca1bf978f839cc1ce42098290954d23fe2db5f7901d9a",
+      "bytes": 24264
+    },
+    "CLAUDE_INSTRUCTIONS.md": {
+      "sha256": "30ecd7e3870131291c3a2482cba7bd3dd303d63a672fb9557db4543152519c27",
+      "bytes": 3806
+    },
+    "ACCEPTANCE_CASE.json": {
+      "sha256": "b0ecae5c0f7ba17c874d3df987a117225d3f694361b00d5560861883863eda69",
+      "bytes": 450
+    },
+    "DESIGN_PREVIEW.html": {
+      "sha256": "e7a369cf4d9a042010f7797100c116caf042e3fc7b4d6173624b7a663b5fcf4d",
+      "bytes": 11540
+    },
+    "Reference_Images/01_Payment_matching.png": {
+      "sha256": "5bf8c3d967fcb51a7c3c5fc47bf7fa1e796a72d1ba5fd126a0dc80ec842acf69",
+      "bytes": 144102
+    },
+    "Reference_Images/02_Exception_review.png": {
+      "sha256": "1fd164e1cb5a0dd9175e790325319296cd170b29214019b7a00130c70af12326",
+      "bytes": 136993
+    },
+    "Reference_Images/03_Batch_approval.png": {
+      "sha256": "7c0ace29731d4e11661ae546b8160db12bc87c0b2b6d86aa98406107e2becf69",
+      "bytes": 127439
+    }
+  }
+}

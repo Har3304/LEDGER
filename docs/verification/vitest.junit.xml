@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="37" failures="0" errors="0" time="0.325">
+    <testsuite name="src/theme.test.ts" timestamp="2026-12-22T12:11:18.301Z" hostname="vm" tests="37" failures="0" errors="0" skipped="0" time="0.040940952">
+        <testcase classname="src/theme.test.ts" name="token contrast across every preset, scheme and contrast setting &gt; neural-nexus / light / normal" time="0.003872144">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="token contrast across every preset, scheme and contrast setting &gt; neural-nexus / dark / normal" time="0.001308308">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="token contrast across every preset, scheme and contrast setting &gt; neural-nexus / light / high" time="0.001532183">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="token contrast across every preset, scheme and contrast setting &gt; neural-nexus / dark / high" time="0.00347101">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="token contrast across every preset, scheme and contrast setting &gt; porcelain / light / normal" time="0.000665256">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="token contrast across every preset, scheme and contrast setting &gt; porcelain / dark / normal" time="0.000804887">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="token contrast across every preset, scheme and contrast setting &gt; porcelain / light / high" time="0.000617502">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="token contrast across every preset, scheme and contrast setting &gt; porcelain / dark / high" time="0.00098988">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="token contrast across every preset, scheme and contrast setting &gt; blueprint / light / normal" time="0.001843671">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="token contrast across every preset, scheme and contrast setting &gt; blueprint / dark / normal" time="0.00090734">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="token contrast across every preset, scheme and contrast setting &gt; blueprint / light / high" time="0.002173437">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="token contrast across every preset, scheme and contrast setting &gt; blueprint / dark / high" time="0.000972567">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="token contrast across every preset, scheme and contrast setting &gt; copper-atelier / light / normal" time="0.00048765">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="token contrast across every preset, scheme and contrast setting &gt; copper-atelier / dark / normal" time="0.000809804">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="token contrast across every preset, scheme and contrast setting &gt; copper-atelier / light / high" time="0.000680735">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="token contrast across every preset, scheme and contrast setting &gt; copper-atelier / dark / high" time="0.000977061">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="token contrast across every preset, scheme and contrast setting &gt; orchid / light / normal" time="0.00059242">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="token contrast across every preset, scheme and contrast setting &gt; orchid / dark / normal" time="0.000820791">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="token contrast across every preset, scheme and contrast setting &gt; orchid / light / high" time="0.001027678">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="token contrast across every preset, scheme and contrast setting &gt; orchid / dark / high" time="0.002998359">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="token contrast across every preset, scheme and contrast setting &gt; field-notes / light / normal" time="0.000691621">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="token contrast across every preset, scheme and contrast setting &gt; field-notes / dark / normal" time="0.001148592">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="token contrast across every preset, scheme and contrast setting &gt; field-notes / light / high" time="0.002337646">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="token contrast across every preset, scheme and contrast setting &gt; field-notes / dark / high" time="0.000838297">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="presets &gt; native variants use the specified swatches exactly" time="0.0027217">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="presets &gt; derived variants differ from native and have the opposite polarity" time="0.00172801">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="custom accent &gt; keeps a passing accent and adjusts a failing one, reporting the adjustment" time="0.000649506">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="strict JSON validation &gt; accepts a valid document" time="0.00057349">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="strict JSON validation &gt; rejects {&quot;version&quot;:2,&quot;preset&quot;:&quot;orchid&quot;}" time="0.000132798">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="strict JSON validation &gt; rejects {&quot;version&quot;:1,&quot;preset&quot;:&quot;nope&quot;}" time="0.000053819">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="strict JSON validation &gt; rejects {&quot;version&quot;:1,&quot;tokens&quot;:{&quot;--text&quot;:&quot;red&quot;}}" time="0.000046377">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="strict JSON validation &gt; rejects {&quot;version&quot;:1,&quot;accent&quot;:&quot;url(javascript:1)&quot;}" time="0.000043936">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="strict JSON validation &gt; rejects {&quot;version&quot;:1,&quot;font_scale&quot;:9}" time="0.000047315">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="strict JSON validation &gt; rejects {&quot;version&quot;:1,&quot;font_scale&quot;:&quot;1&quot;}" time="0.000104383">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="strict JSON validation &gt; rejects [1]" time="0.000046987">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="strict JSON validation &gt; rejects &quot;x&quot;" time="0.00003804">
+        </testcase>
+        <testcase classname="src/theme.test.ts" name="strict JSON validation &gt; rejects null" time="0.000036756">
+        </testcase>
+    </testsuite>
+</testsuites>

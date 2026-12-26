@@ -1,0 +1,34 @@
+{
+  "inputs": {
+    "currency": "INR",
+    "payment": 1000,
+    "invoices": [
+      [
+        "A",
+        "101",
+        600
+      ],
+      [
+        "A",
+        "102",
+        400
+      ],
+      [
+        "A",
+        "102",
+        400
+      ]
+    ],
+    "separate_order": {
+      "units": 10,
+      "received": 8,
+      "rate": 20
+    }
+  },
+  "expected": {
+    "allocated": 1000,
+    "residual": 0,
+    "quarantined": 1,
+    "pending": 40
+  }
+}

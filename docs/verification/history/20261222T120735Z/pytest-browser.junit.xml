@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="14" time="45.196" timestamp="2026-12-22T17:35:48.334305+05:30" hostname="vm"><testcase classname="tests.test_browser" name="test_ledger_04_ui_flow_matches_api_and_export" time="6.084"><failure message="AssertionError: assert ([] == []&#10;  &#10;  Use -v to get more diff and ['1000', '1000', '40'] == ['1000', '0', '40']&#10;  &#10;  At index 1 diff: '1000' != '0'&#10;  Use -v to get more diff)">page = &lt;Page url='http://127.0.0.1:8765/#/workbench'&gt;
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-12/test_ledger_04_ui_flow_matches0')
+
+    def test_ledger_04_ui_flow_matches_api_and_export(page, tmp_path):
+        exp = derive(INPUTS)
+        open_demo(page)
+        assert kpis(page) == [str(INPUTS["payment"]), str(exp["residual"]), str(exp["pending"])]
+        assert page.locator(".bench svg.links path").count() == 2, "one selectable link per allocation"
+        assert page.get_by_text("Quarantined duplicate").count() == exp["quarantined"]
+        page.get_by_role("button", name="Policy A", exact=True).click()
+        page.wait_for_selector("text=Draft · internal")
+        assert page.url.endswith("#/approval")
+        page.get_by_role("button", name="Submit for approval").click()
+        page.wait_for_selector("text=Waiting for a second reviewer")
+        assert page.get_by_role("button", name="Approve", exact=True).is_disabled()
+        assert page.get_by_text("You prepared this batch; a different person must approve it.").is_visible()
+    
+        # all six presets while the review is open: the open batch and its state stay put
+        batch_before = api(page, "/batches")["batches"][0]["id"]
+        for preset in PRESETS:
+            set_preset(page, preset)
+            assert page.get_by_text("Waiting for a second reviewer").is_visible() and page.url.endswith("#/approval")
+            assert no_overflow(page)
+            shot(page, f"approval-review-open-{preset}")
+        assert api(page, "/batches")["batches"][0]["id"] == batch_before
+        set_preset(page, "porcelain")
+    
+        page.get_by_label("Acting as").select_option("approver")
+        page.wait_for_function("document.querySelector('.demobar select').value === 'approver'")
+        page.goto(BASE + "/#/approval")
+        page.get_by_role("button", name="Approve", exact=True).click()
+        page.wait_for_selector("text=Approved · not yet posted")
+        assert "Ravi Menon" in page.locator(".approval").inner_text()
+        page.get_by_role("button", name="Post simulated batch").click()
+        page.wait_for_selector("text=Posted · simulated")
+        b = api(page, "/batches")["batches"][0]
+        assert b["status"] == "posted" and b["balance_hash"][:10] in page.locator(".card-aside .mono").first.inner_text()
+        with page.expect_download() as dl:
+            page.get_by_role("button", name="JSON", exact=True).click()
+        path = tmp_path / "pack.json"
+        dl.value.save_as(path)
+        pack = json.loads(path.read_text())
+        assert pack["summary"]["INR"]["allocated_minor"] == exp["allocated"] * 100 and pack["summary"]["INR"]["pending_receipt_minor"] == exp["pending"] * 100
+        assert pack["batch"]["balance_hash"] == b["balance_hash"] and pack["export"]["simulated"] is True
+        shot(page, "03-batch-approval-posted-1440")
+    
+        page.get_by_role("button", name="Reverse whole batch").click()
+        page.wait_for_selector("text=Reversed · history kept")
+        page.get_by_role("button", name="Replay batch").click()
+        page.wait_for_selector("text=Posted · simulated")
+        batches = api(page, "/batches")["batches"]
+        assert [x["status"] for x in batches] == ["posted", "reversed"] and batches[0]["balance_hash"] == batches[1]["balance_hash"] == b["balance_hash"]
+        assert page.locator(".timeline li").count() &gt;= 1
+        led = api(page, "/ledger")
+        assert led["balances"]["INR"]["allocated_minor"] == exp["allocated"] * 100
+        page.goto(BASE + "/#/workbench")
+        page.wait_for_selector("text=Settled (simulated)")
+        assert page.get_by_text("Posted (simulated)").count() == 1
+    
+        # one-click reset returns to the starting position
+        page.get_by_label("Acting as").select_option("preparer")
+        page.wait_for_function("document.querySelector('.demobar select').value === 'preparer'")
+        page.get_by_role("button", name="Reset demo").click()
+        page.wait_for_selector(".steps .chip-ok")
+&gt;       assert api(page, "/batches")["batches"] == [] and kpis(page) == ["1000", "0", "40"]
+E       AssertionError: assert ([] == []
+E         
+E         Use -v to get more diff and ['1000', '1000', '40'] == ['1000', '0', '40']
+E         
+E         At index 1 diff: '1000' != '0'
+E         Use -v to get more diff)
+
+tests/test_browser.py:168: AssertionError</failure></testcase><testcase classname="tests.test_browser" name="test_ledger_03_ask_before_and_after_changed_evidence" time="2.489" /><testcase classname="tests.test_browser" name="test_slider_previews_without_posting_and_diff_is_data_driven" time="2.216" /><testcase classname="tests.test_browser" name="test_theme_switch_keeps_filters_selection_scroll_edits_and_running_work" time="3.039" /><testcase classname="tests.test_browser" name="test_theme_persists_without_flash_and_studio_preview_undo_import" time="2.799" /><testcase classname="tests.test_browser" name="test_six_presets_light_dark_rendered_contrast_and_screenshots" time="10.044" /><testcase classname="tests.test_browser" name="test_high_contrast_reduced_motion_density_and_type_size" time="1.254" /><testcase classname="tests.test_browser" name="test_keyboard_operation_and_focus_management" time="1.869" /><testcase classname="tests.test_browser" name="test_responsive_screens_have_no_overflow_or_overlap[390]" time="3.792" /><testcase classname="tests.test_browser" name="test_responsive_screens_have_no_overflow_or_overlap[768]" time="3.215" /><testcase classname="tests.test_browser" name="test_responsive_screens_have_no_overflow_or_overlap[1440]" time="3.686" /><testcase classname="tests.test_browser" name="test_empty_denied_offline_stale_and_presenter_states" time="2.508" /><testcase classname="tests.test_browser" name="test_import_through_the_ui_preview_correct_commit" time="1.735" /><testcase classname="tests.test_browser" name="test_pages_are_served_with_a_restrictive_content_security_policy" time="0.332" /></testsuite></testsuites>

@@ -1,0 +1,432 @@
+[
+ {
+  "label": "run 1: as imported",
+  "question": "Why is ₹40 pending when the payment balances?",
+  "mode": "offline",
+  "planner": "rules",
+  "answer_source": "deterministic",
+  "tools": [
+   "position",
+   "po_pending",
+   "allocations",
+   "duplicates"
+  ],
+  "claims": [
+   "Payments total ₹1,000.00; ₹0.00 is unallocated.",
+   "Order 77 line 1: 10 ordered, 8 received, so 2 x ₹20.00 = ₹40.00 is held pending receipt.",
+   "The pending amount is a goods-receipt hold on a purchase order. It is separate from the payment, which is allocated to invoice(s) 101, 102.",
+   "1 duplicate invoice(s) are quarantined; 0 allocation(s) touch a quarantined invoice."
+  ],
+  "verifier": {
+   "checked": 4,
+   "supported": 4,
+   "challenges": []
+  },
+  "usage": {
+   "model_calls": 0,
+   "tokens": 0,
+   "cost": 0.0,
+   "calls": []
+  },
+  "trace": [
+   {
+    "role": "investigator",
+    "step": 1,
+    "decision": "start from the workspace position",
+    "tool": "position",
+    "params": {},
+    "result": {
+     "facts": {
+      "position.INR.payments_minor": 100000,
+      "position.INR.posted_allocated_minor": 0,
+      "position.INR.proposed_allocated_minor": 100000,
+      "position.INR.unallocated_minor": 0,
+      "position.INR.pending_receipt_minor": 4000,
+      "position.INR.quarantined_count": 1
+     },
+     "records": []
+    },
+    "evidence": [],
+    "duration_ms": 10.41,
+    "cost": {
+     "tokens": 0,
+     "amount": 0,
+     "note": "deterministic, no model call"
+    },
+    "source": "deterministic",
+    "ts": "2026-12-22T12:13:30.608+00:00"
+   },
+   {
+    "role": "investigator",
+    "step": 2,
+    "decision": "position shows a pending-receipt amount, so inspect purchase-order lines",
+    "tool": "po_pending",
+    "params": {},
+    "result": {
+     "facts": {
+      "po.77.1.ordered_qty": "10",
+      "po.77.1.received_qty": "8",
+      "po.77.1.pending_qty": "2",
+      "po.77.1.unit_price_minor": 2000,
+      "po.77.1.pending_minor": 4000,
+      "po.77.1.currency": "INR",
+      "po.77.1.status": "pending_receipt",
+      "po.77.1.last_receipt_at": "2026-12-22T12:13:30.581+00:00"
+     },
+     "records": [
+      "po_line:05ba20793f754174996968c341cd376c"
+     ]
+    },
+    "evidence": [
+     "po_line:05ba20793f754174996968c341cd376c"
+    ],
+    "duration_ms": 4.59,
+    "cost": {
+     "tokens": 0,
+     "amount": 0,
+     "note": "deterministic, no model call"
+    },
+    "source": "deterministic",
+    "ts": "2026-12-22T12:13:30.612+00:00"
+   },
+   {
+    "role": "investigator",
+    "step": 3,
+    "decision": "confirm independently that the payment is fully allocated",
+    "tool": "allocations",
+    "params": {},
+    "result": {
+     "facts": {
+      "alloc.count": 2,
+      "alloc.to_quarantined_count": 0,
+      "alloc.1.amount_minor": 60000,
+      "alloc.1.state": "proposed",
+      "alloc.1.invoice_number": "101",
+      "alloc.1.bank_amount_minor": 100000,
+      "alloc.1.currency": "INR",
+      "alloc.2.amount_minor": 40000,
+      "alloc.2.state": "proposed",
+      "alloc.2.invoice_number": "102",
+      "alloc.2.bank_amount_minor": 100000,
+      "alloc.2.currency": "INR"
+     },
+     "records": [
+      "bank_line:fa086d3d2f614d279029fa9677a02430",
+      "invoice:ca9b91ea6370406a8f6fcd93dbb01316",
+      "invoice:ccaf6e5521c443d481f2043f6f74a89e"
+     ]
+    },
+    "evidence": [
+     "bank_line:fa086d3d2f614d279029fa9677a02430",
+     "invoice:ca9b91ea6370406a8f6fcd93dbb01316",
+     "invoice:ccaf6e5521c443d481f2043f6f74a89e"
+    ],
+    "duration_ms": 4.42,
+    "cost": {
+     "tokens": 0,
+     "amount": 0,
+     "note": "deterministic, no model call"
+    },
+    "source": "deterministic",
+    "ts": "2026-12-22T12:13:30.617+00:00"
+   },
+   {
+    "role": "investigator",
+    "step": 4,
+    "decision": "a quarantined invoice exists, so confirm it absorbed no payment",
+    "tool": "duplicates",
+    "params": {},
+    "result": {
+     "facts": {
+      "dup.count": 1,
+      "dup.1.number": "102",
+      "dup.1.total_minor": 40000,
+      "dup.1.reason": "same_supplier_number_amount",
+      "dup.1.currency": "INR"
+     },
+     "records": [
+      "invoice:8016ca42b8754cc99fa22828a4945b1e"
+     ]
+    },
+    "evidence": [
+     "invoice:8016ca42b8754cc99fa22828a4945b1e"
+    ],
+    "duration_ms": 1.33,
+    "cost": {
+     "tokens": 0,
+     "amount": 0,
+     "note": "deterministic, no model call"
+    },
+    "source": "deterministic",
+    "ts": "2026-12-22T12:13:30.618+00:00"
+   },
+   {
+    "role": "verifier",
+    "step": 5,
+    "decision": "recompute each claim from evidence and check the question's premises",
+    "tool": "agents.verify",
+    "params": {
+     "claims": 4
+    },
+    "result": {
+     "supported": 4,
+     "challenges": [],
+     "records": []
+    },
+    "evidence": [],
+    "duration_ms": 0.82,
+    "cost": {
+     "tokens": 0,
+     "amount": 0,
+     "note": "deterministic, no model call"
+    },
+    "source": "deterministic",
+    "ts": "2026-12-22T12:13:30.619+00:00"
+   }
+  ]
+ },
+ {
+  "label": "run 2: after one more unit is received",
+  "question": "Why is ₹40 pending when the payment balances?",
+  "mode": "offline",
+  "planner": "rules",
+  "answer_source": "deterministic",
+  "tools": [
+   "position",
+   "po_pending",
+   "receipt_history",
+   "allocations",
+   "duplicates"
+  ],
+  "claims": [
+   "Payments total ₹1,000.00; ₹0.00 is unallocated.",
+   "Order 77 line 1: 10 ordered, 9 received, so 1 x ₹20.00 = ₹20.00 is held pending receipt.",
+   "The pending amount is a goods-receipt hold on a purchase order. It is separate from the payment, which is allocated to invoice(s) 101, 102.",
+   "1 duplicate invoice(s) are quarantined; 0 allocation(s) touch a quarantined invoice.",
+   "Order 77 now has 2 receipt(s); the latest (quantity 1) was recorded after the previous answer. Pending was 4000 minor units then and is 2000 now."
+  ],
+  "verifier": {
+   "checked": 5,
+   "supported": 5,
+   "challenges": [
+    {
+     "kind": "question_premise",
+     "stated_minor": 4000,
+     "evidence_minor": 2000,
+     "refs": [
+      "position.INR.pending_receipt_minor"
+     ],
+     "reason": "the question says ₹40.00 is pending; evidence shows ₹20.00"
+    }
+   ]
+  },
+  "usage": {
+   "model_calls": 0,
+   "tokens": 0,
+   "cost": 0.0,
+   "calls": []
+  },
+  "trace": [
+   {
+    "role": "investigator",
+    "step": 1,
+    "decision": "start from the workspace position",
+    "tool": "position",
+    "params": {},
+    "result": {
+     "facts": {
+      "position.INR.payments_minor": 100000,
+      "position.INR.posted_allocated_minor": 0,
+      "position.INR.proposed_allocated_minor": 100000,
+      "position.INR.unallocated_minor": 0,
+      "position.INR.pending_receipt_minor": 2000,
+      "position.INR.quarantined_count": 1
+     },
+     "records": []
+    },
+    "evidence": [],
+    "duration_ms": 3.05,
+    "cost": {
+     "tokens": 0,
+     "amount": 0,
+     "note": "deterministic, no model call"
+    },
+    "source": "deterministic",
+    "ts": "2026-12-22T12:13:30.648+00:00"
+   },
+   {
+    "role": "investigator",
+    "step": 2,
+    "decision": "position shows a pending-receipt amount, so inspect purchase-order lines",
+    "tool": "po_pending",
+    "params": {},
+    "result": {
+     "facts": {
+      "po.77.1.ordered_qty": "10",
+      "po.77.1.received_qty": "9",
+      "po.77.1.pending_qty": "1",
+      "po.77.1.unit_price_minor": 2000,
+      "po.77.1.pending_minor": 2000,
+      "po.77.1.currency": "INR",
+      "po.77.1.status": "pending_receipt",
+      "po.77.1.last_receipt_at": "2026-12-22T12:13:30.637+00:00"
+     },
+     "records": [
+      "po_line:05ba20793f754174996968c341cd376c"
+     ]
+    },
+    "evidence": [
+     "po_line:05ba20793f754174996968c341cd376c"
+    ],
+    "duration_ms": 2.1,
+    "cost": {
+     "tokens": 0,
+     "amount": 0,
+     "note": "deterministic, no model call"
+    },
+    "source": "deterministic",
+    "ts": "2026-12-22T12:13:30.650+00:00"
+   },
+   {
+    "role": "investigator",
+    "step": 3,
+    "decision": "a receipt was recorded after the previous answer, so read the receipt history",
+    "tool": "receipt_history",
+    "params": {
+     "po_number": "77"
+    },
+    "result": {
+     "facts": {
+      "receipts.77.count": 2,
+      "receipts.77.1.qty": "8",
+      "receipts.77.1.recorded_at": "2026-12-22T12:13:30.581+00:00",
+      "receipts.77.1.received_date": "2026-11-20",
+      "receipts.77.2.qty": "1",
+      "receipts.77.2.recorded_at": "2026-12-22T12:13:30.637+00:00",
+      "receipts.77.2.received_date": null
+     },
+     "records": [
+      "receipt:deee3ca4940b4707bd76a836413fd19b",
+      "receipt:420f5c552edb44989aca3dc82bea2787"
+     ]
+    },
+    "evidence": [
+     "receipt:420f5c552edb44989aca3dc82bea2787",
+     "receipt:deee3ca4940b4707bd76a836413fd19b"
+    ],
+    "duration_ms": 1.32,
+    "cost": {
+     "tokens": 0,
+     "amount": 0,
+     "note": "deterministic, no model call"
+    },
+    "source": "deterministic",
+    "ts": "2026-12-22T12:13:30.652+00:00"
+   },
+   {
+    "role": "investigator",
+    "step": 4,
+    "decision": "confirm independently that the payment is fully allocated",
+    "tool": "allocations",
+    "params": {},
+    "result": {
+     "facts": {
+      "alloc.count": 2,
+      "alloc.to_quarantined_count": 0,
+      "alloc.1.amount_minor": 60000,
+      "alloc.1.state": "proposed",
+      "alloc.1.invoice_number": "101",
+      "alloc.1.bank_amount_minor": 100000,
+      "alloc.1.currency": "INR",
+      "alloc.2.amount_minor": 40000,
+      "alloc.2.state": "proposed",
+      "alloc.2.invoice_number": "102",
+      "alloc.2.bank_amount_minor": 100000,
+      "alloc.2.currency": "INR"
+     },
+     "records": [
+      "bank_line:fa086d3d2f614d279029fa9677a02430",
+      "invoice:ca9b91ea6370406a8f6fcd93dbb01316",
+      "invoice:ccaf6e5521c443d481f2043f6f74a89e"
+     ]
+    },
+    "evidence": [
+     "bank_line:fa086d3d2f614d279029fa9677a02430",
+     "invoice:ca9b91ea6370406a8f6fcd93dbb01316",
+     "invoice:ccaf6e5521c443d481f2043f6f74a89e"
+    ],
+    "duration_ms": 2.32,
+    "cost": {
+     "tokens": 0,
+     "amount": 0,
+     "note": "deterministic, no model call"
+    },
+    "source": "deterministic",
+    "ts": "2026-12-22T12:13:30.654+00:00"
+   },
+   {
+    "role": "investigator",
+    "step": 5,
+    "decision": "a quarantined invoice exists, so confirm it absorbed no payment",
+    "tool": "duplicates",
+    "params": {},
+    "result": {
+     "facts": {
+      "dup.count": 1,
+      "dup.1.number": "102",
+      "dup.1.total_minor": 40000,
+      "dup.1.reason": "same_supplier_number_amount",
+      "dup.1.currency": "INR"
+     },
+     "records": [
+      "invoice:8016ca42b8754cc99fa22828a4945b1e"
+     ]
+    },
+    "evidence": [
+     "invoice:8016ca42b8754cc99fa22828a4945b1e"
+    ],
+    "duration_ms": 0.5,
+    "cost": {
+     "tokens": 0,
+     "amount": 0,
+     "note": "deterministic, no model call"
+    },
+    "source": "deterministic",
+    "ts": "2026-12-22T12:13:30.654+00:00"
+   },
+   {
+    "role": "verifier",
+    "step": 6,
+    "decision": "recompute each claim from evidence and check the question's premises",
+    "tool": "agents.verify",
+    "params": {
+     "claims": 5
+    },
+    "result": {
+     "supported": 5,
+     "challenges": [
+      {
+       "kind": "question_premise",
+       "stated_minor": 4000,
+       "evidence_minor": 2000,
+       "refs": [
+        "position.INR.pending_receipt_minor"
+       ],
+       "reason": "the question says ₹40.00 is pending; evidence shows ₹20.00"
+      }
+     ],
+     "records": []
+    },
+    "evidence": [],
+    "duration_ms": 0.09,
+    "cost": {
+     "tokens": 0,
+     "amount": 0,
+     "note": "deterministic, no model call"
+    },
+    "source": "deterministic",
+    "ts": "2026-12-22T12:13:30.655+00:00"
+   }
+  ]
+ }
+]

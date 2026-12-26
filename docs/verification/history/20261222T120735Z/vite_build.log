@@ -1,0 +1,13 @@
+
+> ledger-frontend@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 39 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.91 kB │ gzip:  0.55 kB
+dist/assets/index-BWExpr6B.css   20.37 kB │ gzip:  4.93 kB
+dist/assets/index-DCUkrvBk.js   229.69 kB │ gzip: 72.34 kB
+✓ built in 1.15s

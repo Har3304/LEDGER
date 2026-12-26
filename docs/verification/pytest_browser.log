@@ -1,0 +1,18 @@
+..............                                                           [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_browser.py::test_ledger_04_ui_flow_matches_api_and_export
+PASSED tests/test_browser.py::test_ledger_03_ask_before_and_after_changed_evidence
+PASSED tests/test_browser.py::test_slider_previews_without_posting_and_diff_is_data_driven
+PASSED tests/test_browser.py::test_theme_switch_keeps_filters_selection_scroll_edits_and_running_work
+PASSED tests/test_browser.py::test_theme_persists_without_flash_and_studio_preview_undo_import
+PASSED tests/test_browser.py::test_six_presets_light_dark_rendered_contrast_and_screenshots
+PASSED tests/test_browser.py::test_high_contrast_reduced_motion_density_and_type_size
+PASSED tests/test_browser.py::test_keyboard_operation_and_focus_management
+PASSED tests/test_browser.py::test_responsive_screens_have_no_overflow_or_overlap[390]
+PASSED tests/test_browser.py::test_responsive_screens_have_no_overflow_or_overlap[768]
+PASSED tests/test_browser.py::test_responsive_screens_have_no_overflow_or_overlap[1440]
+PASSED tests/test_browser.py::test_empty_denied_offline_stale_and_presenter_states
+PASSED tests/test_browser.py::test_import_through_the_ui_preview_correct_commit
+PASSED tests/test_browser.py::test_pages_are_served_with_a_restrictive_content_security_policy
+14 passed, 84 deselected in 43.78s

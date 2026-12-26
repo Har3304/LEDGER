@@ -1,0 +1,29 @@
+ledger/engine.py:180: error: No overload variant of "min" matches argument types "int | Any", "object"  [call-overload]
+ledger/engine.py:180: note: Possible overload variants:
+ledger/engine.py:180: note:     def [SupportsRichComparisonT: SupportsDunderLT[Any] | SupportsDunderGT[Any]] min(SupportsRichComparisonT, SupportsRichComparisonT, /, *_args: SupportsRichComparisonT, key: None = ...) -> SupportsRichComparisonT
+ledger/engine.py:180: note:     def [_T] min(_T, _T, /, *_args: _T, key: Callable[[_T], SupportsDunderLT[Any] | SupportsDunderGT[Any]]) -> _T
+ledger/engine.py:180: note:     def [SupportsRichComparisonT: SupportsDunderLT[Any] | SupportsDunderGT[Any]] min(Iterable[SupportsRichComparisonT], /, *, key: None = ...) -> SupportsRichComparisonT
+ledger/engine.py:180: note:     def [_T] min(Iterable[_T], /, *, key: Callable[[_T], SupportsDunderLT[Any] | SupportsDunderGT[Any]]) -> _T
+ledger/engine.py:180: note:     def [SupportsRichComparisonT: SupportsDunderLT[Any] | SupportsDunderGT[Any], _T] min(Iterable[SupportsRichComparisonT], /, *, key: None = ..., default: _T) -> SupportsRichComparisonT | _T
+ledger/engine.py:180: note:     def [_T1, _T2] min(Iterable[_T1], /, *, key: Callable[[_T1], SupportsDunderLT[Any] | SupportsDunderGT[Any]], default: _T2) -> _T1 | _T2
+ledger/engine.py:182: error: Argument 1 to "_alloc" of "_Matcher" has incompatible type "object"; expected "BankItem"  [arg-type]
+ledger/engine.py:190: error: Incompatible types in assignment (expression has type "object", variable has type "BankItem")  [assignment]
+ledger/engine.py:191: error: Unsupported operand types for < ("int" and "object")  [operator]
+ledger/engine.py:258: error: Generator has incompatible item type "int | Any"; expected "bool"  [misc]
+ledger/engine.py:258: note: Error code "misc" not covered by "type: ignore[index]" comment
+ledger/engine.py:336: error: Generator has incompatible item type "int | Any"; expected "bool"  [misc]
+ledger/engine.py:336: note: Error code "misc" not covered by "type: ignore[index]" comment
+ledger/config.py:49: error: Argument 1 to "Settings" has incompatible type "**dict[str, str]"; expected "int"  [arg-type]
+ledger/config.py:49: error: Argument 1 to "Settings" has incompatible type "**dict[str, str]"; expected "float"  [arg-type]
+ledger/config.py:49: error: Argument 1 to "Settings" has incompatible type "**dict[str, str]"; expected "float | None"  [arg-type]
+ledger/agents.py:137: error: "Base" has no attribute "workspace_id"  [attr-defined]
+ledger/ingest.py:134: error: Generator has incompatible item type "object"; expected "bool"  [misc]
+ledger/ingest.py:203: error: Incompatible types in assignment (expression has type "int", variable has type "str")  [assignment]
+ledger/ingest.py:204: error: Unsupported operand types for > ("str" and "int")  [operator]
+ledger/ingest.py:430: error: "type[Base]" has no attribute "batch_id"  [attr-defined]
+ledger/ingest.py:431: error: "Base" has no attribute "id"  [attr-defined]
+ledger/ingest.py:439: error: "Base" has no attribute "valid_to"  [attr-defined]
+ledger/api.py:176: error: Argument 1 to "where" of "Select" has incompatible type "bool | Any"; expected "ColumnElement[bool] | _HasClauseElement[bool] | SQLCoreOperations[bool] | ExpressionElementRole[bool] | TypedColumnsClauseRole[bool] | Callable[[], ColumnElement[bool]] | LambdaElement"  [arg-type]
+ledger/api.py:176: note: Error code "arg-type" not covered by "type: ignore[union-attr]" comment
+ledger/api.py:334: error: Incompatible types in assignment (expression has type "list[dict[str, list[Any] | float | int | dict[str, bool] | dict[Any, Any] | str | None]]", target has type "dict[str, str | Any | int] | str | None")  [assignment]
+Found 18 errors in 5 files (checked 19 source files)
